@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "minispec",
+  "version": "0.1.0",
+  "repository": "https://github.com/fvdsn/minispec",
+  "license": "MIT",
+  "author": {
+    "name": "Frédéric van der Essen"
+  },
+  "description": "Write consistent software specifications in plain Markdown across projects."
+}

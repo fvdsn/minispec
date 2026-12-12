@@ -1,0 +1,13 @@
+{
+  "name": "minispec",
+  "description": "MiniSpec conventions for software specifications.",
+  "owner": {
+    "name": "Frédéric van der Essen"
+  },
+  "plugins": [
+    {
+      "name": "minispec",
+      "source": "./"
+    }
+  ]
+}
