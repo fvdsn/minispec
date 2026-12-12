@@ -2,7 +2,7 @@
 name: minispec
 description: >-
   Use MiniSpec when reading, writing or updating project specs, including PRDs,
-  scenarios, UI specs, technical designs, plans, architecture decisions and glossaries.
+  scenarios, UI specs, interface contracts, technical designs, plans, architecture decisions and glossaries.
   When changing behaviour in a project with a specs/ directory, use MiniSpec
   to check which existing specs the change affects.
 ---
@@ -17,6 +17,8 @@ Follow the project's existing conventions and use MiniSpec to fill the gaps. Cre
 
 ```text
 specs/
+  prd.md                      # product-wide requirements
+  contract.md                 # shared interfaces
   glossary.md
   architecture/
     api.md
@@ -44,7 +46,7 @@ Use kebab-case slugs. Reserve `architecture/`, `changes/` and `plans/` at the ro
 
 Place `specs/` at the project or package root. The nearest enclosing project or package with a `specs/` folder applies. For work spanning packages, use their closest common parent.
 
-- **Reference** describes the system as implemented. Use `specs/<slug>/` per feature or component, `specs/architecture/` for shared principles and `specs/glossary.md` for domain terms.
+- **Reference** describes the system as implemented. Put product-wide specs directly in `specs/`. Use `specs/<slug>/` per feature or component, `specs/architecture/` for shared principles and `specs/glossary.md` for domain terms.
 - **Changes** describe intended modifications, one per `specs/changes/<slug>/`. They may be only partially implemented.
 - **Plans** describe how to carry out work. Use `specs/plans/<slug>.md`, or `specs/plans/<slug>/plan.md` when the plan needs supporting files. Match the change slug when the plan covers a single change.
 
@@ -101,7 +103,7 @@ Keep technical requirements and feature-specific decisions here. A purely techni
 
 ### `scenarios.md`
 
-Give each scenario its own section. Link the requirements it covers and describe the actor, starting point, steps, outcome and relevant variations.
+Give each walkthrough its own section. For short cases, group related rows under a topic heading with columns `ID`, `Scenario` and `Expected`. Link the requirements covered.
 
 ```markdown
 # <Title>: scenarios
@@ -118,6 +120,21 @@ Describe how users move between screens, then give each screen its own section f
 
 ## Navigation
 ## U<n>-<slug>: <Screen name>
+```
+
+### `contract.md`
+
+Describe the interface and guarantees consumers rely on. Link to authoritative schemas or interface documentation instead of duplicating them.
+
+```markdown
+# <Interface>: contract
+
+## Scope
+## Structure
+## Behaviour
+## Constraints
+## Errors
+## Compatibility
 ```
 
 ### `plans/<slug>.md` or `plans/<slug>/plan.md`

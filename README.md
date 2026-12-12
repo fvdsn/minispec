@@ -8,6 +8,8 @@ MiniSpec gives requirements, designs and plans predictable filenames, locations
 and headings across repositories. Your team decides when to write specs and
 how to plan, track and deliver the work.
 
+[Browse the example project](example/) · [Read the skill](skills/minispec/SKILL.md)
+
 ## Installation
 
 ### Claude Code
@@ -50,31 +52,17 @@ specs/
         └── prd.md              # Proposed behaviour
 ```
 
-The same requirement ID connects the proposal to the original rule.
-
-**`specs/invoice-reminders/prd.md`**
-
-```markdown
-## Requirements
-
-- **R2-overdue-reminder** Email the customer when an invoice is 7 days overdue.
-```
-
-**`specs/changes/second-reminder/prd.md`**
-
-```markdown
-## Requirements
-
-### Changed
-
-- **R2-overdue-reminder** Email the customer when an invoice is 7 days overdue
-  and again at 14 days if it remains unpaid.
-```
+In [Folio](example/), a fictional invoicing app, the same requirement ID
+connects the [current rule](example/specs/invoice-reminders/prd.md) to
+the [proposal](example/specs/changes/second-reminder/prd.md). Follow
+`R2-overdue-reminder` through the example to see what happens when a
+customer pays only part of an invoice.
 
 ## Conventions
 
 | Location | Contents |
 | --- | --- |
+| `specs/` | Product-wide specs, including shared interface contracts |
 | `specs/<subject>/` | Current requirements, scenarios, UI specs and technical designs |
 | `specs/architecture/` | Shared architectural principles and their rationale |
 | `specs/glossary.md` | Project terminology |
