@@ -1,12 +1,14 @@
-# Folio webhooks: contract
+# Folio webhooks
 
 Folio posts JSON events to the studio's registered HTTPS endpoint. A CRM can
 use `reminder.sent` to record a [sent reminder](glossary.md#sent-reminder)
 in the customer's contact history.
 
-## Structure
+## Interfaces
 
-The [partial payment example](invoice-reminders/spec.md#scenarios) produces this
+### Structure
+
+The [partial payment example](invoice-reminders/main.md#scenarios) produces this
 event on 10 March.
 
 ```json
@@ -24,18 +26,19 @@ event on 10 March.
 balance shown in the email, in the currency's smallest unit. Later payments
 do not change the event.
 
-## Behaviour
+### Behaviour
 
-Each sent reminder has a distinct event ID. Deliveries may repeat or arrive
-out of order. Deduplicate by `id`. An invoice can appear in multiple events.
+Each sent reminder has a [distinct event ID](messaging.md#preserve-message-identity-on-retry-r-stable-identity).
+Deliveries may repeat or arrive out of order. Deduplicate by `id`.
+An invoice can appear in multiple events.
 
-## Errors
+### Errors
 
 Any HTTP 2xx response acknowledges delivery. On a timeout or other response,
 Folio retries the same event for up to 24 hours. A webhook retry never
 resends the customer email.
 
-## Compatibility
+### Compatibility
 
 Consumers should ignore unknown fields. Removing a field or changing its
 meaning requires a new event type.

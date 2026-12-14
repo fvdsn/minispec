@@ -1,150 +1,132 @@
 ---
 name: minispec
 description: >-
-  Use MiniSpec when reading, writing or updating project specs, including PRDs,
+  Use MiniSpec when reading, writing or updating project specs, including requirements,
   scenarios, UI specs, interface contracts, technical designs, plans, architecture decisions and glossaries.
-  When changing behaviour in a project with a specs/ directory, use MiniSpec
-  to check which existing specs the change affects.
+  When changing behaviour, check relevant specs in all applicable specs/
+  directories, including those in parent projects.
 ---
 
 # MiniSpec
 
 MiniSpec defines how to organise and write specifications. The project decides when to write them and how to plan, track, review and deliver work.
 
-Follow the project's existing conventions and use MiniSpec to fill the gaps.
+Use the simplest representation that makes the intent clear. Follow the project's existing conventions and use MiniSpec to fill the gaps.
+
+## Scope
+
+A `specs/` directory covers its parent directory and the entire subtree. For each affected path, consider the relevant specs at every enclosing level.
+
+Scopes are cumulative. Local specs may extend or refine broader rules. If two applicable specs contradict each other, flag both rules. Neither takes precedence by location.
+
+Write a spec in the narrowest established scope that covers its subject. Put shared rules and interfaces in a common ancestor and link to them from narrower scopes.
 
 ## Layout
 
+- **`current/`** — How does the system work today? Describe the implementation and preserve relevant decisions and rationale.
+- **`future/`** — How could it evolve? Ideas, agreed changes and partially implemented work belong here regardless of approval status.
+- **`plans/`** — How could the work be carried out? Plans can stand alone, span subjects or be reused across environments.
+
+Use the same subject names and conventions in `current/` and `future/`. Create only what you need. A single file such as `specs/current/invoice-reminders.md` is enough.
+
 ```text
 specs/
-  prd.md                      # product-wide requirements
-  contract.md                 # shared interfaces
-  glossary.md
-  architecture/
-    api.md
-  invoice-reminders/
-    spec.md                   # requirements and scenarios
-    design.md
-    ui.md
-  changes/
-    second-reminder/
-      spec.md                 # entire proposal
-    pubsub-to-kafka/          # proposed technical change
+  current/
+    main.md
+    glossary.md
+    invoice-reminders/
+      main.md
       design.md
+      ui.md
+    messaging.md
+    webhooks.md
+  future/
+    invoice-reminders.md
   plans/
-    second-reminder.md        # plan for one change
-    messaging-migration/      # plan with supporting documents
-      plan.md
-      cutover-runbook.md
-      procedures/
+    second-reminder.md
 ```
-
-Use kebab-case slugs. Reserve `architecture/`, `changes/` and `plans/` at the root of `specs/`.
-
-Place `specs/` at the project or package root. The nearest enclosing project or package with a `specs/` folder applies. For work spanning packages, use their closest common parent.
-
-- **Reference** describes the system as implemented. Put product-wide specs directly in `specs/`. Use `specs/<slug>/` per feature or component, `specs/architecture/` for shared principles and `specs/glossary.md` for domain terms.
-- **Changes** describe intended modifications, one per `specs/changes/<slug>/`. They may be only partially implemented.
-- **Plans** describe how to carry out work. Use `specs/plans/<slug>.md`, or `specs/plans/<slug>/plan.md` when the plan needs supporting files. Match the change slug when the plan covers a single change.
 
 ## Organising a spec
 
-For both reference and changes, choose the layout that makes the subject easiest to read and maintain. Combine aspects in `spec.md`, split them into the files named below, or mix both. If present, `spec.md` is the entry point and links to any separate aspects.
+- Put subjects directly under `current/` or `future/` using kebab-case names. Nest narrower subjects under their parent when useful.
+- When a subject needs several files, move `<subject>.md` to `<subject>/main.md`. This works at any depth. The file and folder forms can differ between `current/` and `future/`.
+- `main.md` holds the rules that belong at its level. Use `current/main.md` for rules across that scope and `current/invoice-reminders/main.md` for reminder rules. Avoid repeating child specs.
+- Keep sections together or extract them into files named after the section, such as `design.md`, `scenarios.md` or `ui.md`. Link them from `main.md`. Preserve terminology and IDs when moving content and update links.
+- A section can become a subject in its own right. For example, describe webhooks under **Interfaces** or give them a `webhooks.md` spec and link to it from the subjects that use it.
 
-Use the same terminology, headings and IDs in every layout. In `spec.md`, use the product sections directly and group other aspects under `## Design`, `## Scenarios`, `## UI` or `## Contract`. Adjust heading depth to fit. When moving content, preserve IDs and update links.
+## Describing the future
 
-For extensive detail, link to a matching subfolder, e.g. `design.md` and `design/database.md`. Follow project conventions for specialised documents such as runbooks.
+Link to the current subject where one exists and make clear whether omitted rules still apply.
 
-## Shared format
+- **Amendment** — Describe only what changes. Everything else still applies. Use **Added**, **Changed** and **Removed** where useful. Restate changed requirements in full and explain removals.
+- **Replacement** — State what the new spec replaces and describe the intended state in full within that scope.
+- **New subject** — Describe it directly.
 
-- Follow the title with a short summary linking to related specs. Status and date metadata are optional. In changes and plans, put unresolved questions last under `## Open questions`.
-- Make requirements verifiable, with acceptance criteria or a scenario reference where useful.
+An exploratory idea may need only a sketch and open questions.
+
+## Writing conventions
+
+- Follow the title with a short summary linking to related specs. Status and date metadata are optional. Put unresolved questions last under `## Open questions`.
 - Use the project's glossary and the names people will find in the product and code.
-- State each fact once. Link to its section or file and use the full ID when citing an item.
-- Give requirements (`R2-overdue-reminder`), scenarios (`S1-manual-reminder`), screens (`U1-invoice-form`) and principles (`A3-queue-mail`) stable IDs. Number each kind within its folder, or within its topic file for principles. Keep the ID when revising an item.
+- State each fact once. Use relative Markdown links to reference it across files. Links can cross scopes in any direction without extending the scope of a rule.
+
+## Identifiers
+
+IDs are optional. Use them when an item benefits from a stable, searchable reference. Put the human-readable title first and the ID alongside it.
+
+```markdown
+### Remind customers after seven days `R-overdue-reminder`
+
+Email the customer when an invoice is seven days overdue and still unpaid.
+
+> #### Scenario — Payment arrives just before sending `S-paid-before-send`
+>
+> The bookkeeper records the final payment at 08:59. No reminder goes out at 09:00.
+```
+
+- For new IDs, use a type prefix and a descriptive kebab-case slug. Use `R-` for requirements, `S-` for scenarios, `D-` for decisions, `T-` for tasks and `G-` for gates. Respect existing project and external IDs.
+- Add a number after the prefix letter only when it conveys meaning, such as execution order (`T1-stop-workers`, `T2-drain-queue`). Resolve collisions with clearer slugs.
+- Each `specs/` directory is an independent namespace. Check new IDs across its `current/`, `future/` and `plans/`. An ID always denotes one logical item. Keep it when the item is revised, renamed or moved, including when a future spec amends a current rule.
+- Use the full ID in documents and agent responses. When ambiguous, qualify the reference with actual directory names, e.g. `frontend/R-invoice-validation` or `billing/backend/R-invoice-validation`. The qualifier stays outside the ID.
 
 ## Consistency
 
-- When editing a spec, check related specs for inconsistencies introduced by the change.
-- When updating reference documents, verify them against the implementation.
+- When editing a spec, check related specs for inconsistencies, including narrower scopes affected by a shared rule.
+- Verify `current/` against the implementation. For partially implemented work, describe what works today in `current/` and what remains in `future/`.
 - If a spec's description of current behaviour conflicts with the implementation, flag the discrepancy without assuming which is correct.
 
-## Templates
+## Specification template
 
-Keep the heading names and relative order below. Omit sections that don't apply and add others as needed.
-
-### Product requirements (`prd.md`)
-
-Put product requirements here. Goals describe success, non-goals clarify scope and constraints capture hard limits.
+Use the same headings and relative order for any subject. Omit sections that don't apply, adjust heading depth and add sections as needed.
 
 ```markdown
-# <Title>
+# <Subject>
 
 ## Context
 ## Users
 ## Goals
 ## Non-goals
+## Glossary
 ## Requirements
 ## Constraints
-```
-
-### Design (`design.md`)
-
-Keep technical requirements and feature-specific decisions here. A purely technical change needs no PRD.
-
-```markdown
-# <Title>: design
-
-## Context
-## Requirements
-## Approach
+## Scenarios
+## Interfaces
+## UI
+## Design
 ## Alternatives considered
-## Impacts
-## Rollout
 ## Risks
+## Open questions
 ```
 
-### Scenarios (`scenarios.md`)
+- **Glossary** defines terms where they apply. Give each term a heading in alphabetical order and distinguish similar terms. Extract it to `glossary.md` when useful.
+- **Requirements** describe what must hold in verifiable terms, including technical guarantees. **Design** explains the choices, rationale and exceptions, with diagrams where useful. Preventing duplicate emails is a requirement. Reusing a message ID on retry is a design choice.
+- **Scenarios** can sit beside a rule or cover several rules. Put a short inline scenario in a blockquote with a labelled heading. Give a walkthrough its own heading and cite the requirements it covers. Related cases can use a table with `Scenario`, `Expected` and an optional `ID` column.
+- **Interfaces** describe guarantees for consumers. Use **Scope**, **Structure**, **Behaviour**, **Constraints**, **Errors** and **Compatibility** as needed. Link to authoritative schemas.
+- **UI** covers navigation, then each screen's layout, states and interactions.
 
-Short scenarios can sit directly under a requirement. Put the whole scenario in a blockquote headed `> #### Scenario S<n>-<slug>`.
+## Plans
 
-Group shared walkthroughs under **Scenarios** or in `scenarios.md` and reference the requirements they cover. For related cases, a table with columns `ID`, `Scenario` and `Expected` works well.
-
-```markdown
-# <Title>: scenarios
-
-## S<n>-<slug>: <Goal>
-```
-
-### UI (`ui.md`)
-
-Describe how users move between screens, then give each screen its own section for layout, states and interactions.
-
-```markdown
-# <Title>: UI
-
-## Navigation
-## U<n>-<slug>: <Screen name>
-```
-
-### Contract (`contract.md`)
-
-Describe the interface and guarantees consumers rely on. Link to authoritative schemas or interface documentation instead of duplicating them.
-
-```markdown
-# <Interface>: contract
-
-## Scope
-## Structure
-## Behaviour
-## Constraints
-## Errors
-## Compatibility
-```
-
-### `plans/<slug>.md` or `plans/<slug>/plan.md`
-
-Plans are independent of changes. A plan can stand alone, coordinate several changes or be reused across environments. Link to the specs and other plans it depends on.
+Use `plans/<slug>.md` or `plans/<slug>/plan.md` for a plan with supporting files. Link to related specs and plans.
 
 ```markdown
 # <Title>: plan
@@ -159,48 +141,3 @@ Plans are independent of changes. A plan can stand alone, coordinate several cha
 - **Tasks** can be a checklist or a set of named groups. If the project groups work by phase, component or workstream, those headings may replace `## Tasks`.
 - Describe each task's scope, adding prerequisites and completion criteria where useful. Reuse existing issue IDs when available.
 - For each gate, state the condition that must hold and what it blocks. Link to procedures and trackers where relevant.
-
-### `architecture/<topic>.md`
-
-Give each current principle that other features must respect its own section. Include the rationale and any exceptions.
-
-```markdown
-# <Topic>: architecture
-
-## A<n>-<slug>: <Rule>
-```
-
-### `glossary.md`
-
-Give each term its own section in alphabetical order. Define it and distinguish it from similar terms.
-
-```markdown
-# Glossary
-
-## <Term>
-```
-
-## Amending existing specs
-
-Link to the reference being amended and describe only what changes. For amendments to product or technical requirements, group entries under **Added**, **Changed** and **Removed**. Omit empty groups. For a new feature or component, list requirements directly.
-
-```markdown
-## Requirements
-
-### Added
-- **R5-collector-task** Create a task for the collector when an invoice is 30 days overdue.
-
-### Changed
-- **R2-overdue-reminder** Email the customer 7 days after the due date and again at 14 days if the invoice remains unpaid.
-
-### Removed
-- **R1-due-date-reminder** Customers found the due-date email intrusive.
-```
-
-Give additions IDs unused in the reference being amended. For changes, restate the complete requirement under its existing ID. For removals, give the ID and reason.
-
-If a change affects shared terms or principles, put the affected entries in `glossary.md` or `architecture/<topic>.md` inside the change folder.
-
-## Reference documents
-
-State current behaviour directly, without amendment headings, change history or pending work. Preserve lasting requirements, decisions and rationale, especially what the code cannot explain. Keep links and ID references valid when revising documents.

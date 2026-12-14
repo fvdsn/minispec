@@ -1,8 +1,8 @@
-# Second invoice reminder: plan
+# Delivering the second invoice reminder
 
-Deliver the [second reminder](../changes/second-reminder/spec.md) using the
-proposed [delivery design](../changes/second-reminder/spec.md#design) and existing
-[webhook contract](../contract.md).
+This plan covers the [second reminder](../future/invoice-reminders.md)
+and its effect on the [invoice screen](../current/invoice-reminders/ui.md)
+and [webhook subscribers](../current/webhooks.md).
 
 ## Overview
 
@@ -12,19 +12,34 @@ sending the follow-up.
 
 ## Dependencies
 
-The decision about invoices already overdue at launch affects which invoices
-the scheduler selects. The email copy and screen changes can proceed without it.
+The launch decision affects which invoices the scheduler selects. The
+email copy and screen changes can proceed before the decision. Verify
+the two sends together once both paths are ready.
 
 ## Tasks
 
-- Add the day-14 eligibility check. Verify the four
-  [eligibility cases](../changes/second-reminder/spec.md#eligibility-on-17-march) against the scheduler.
-- Show both sends in the activity history and remove the call prompt.
-  Check that recording a payment leaves earlier entries intact.
-- Replay the second webhook against a sample CRM. Confirm the customer
-  history contains two reminders after the retry.
+### Schedule the follow-up `T-schedule-follow-up`
+
+Implement [`R-overdue-reminder`](../future/invoice-reminders.md#changed)
+using the [day-7 delivery record](../future/invoice-reminders.md#design).
+Check the four [eligibility cases](../future/invoice-reminders.md#eligibility-on-17-march)
+against the scheduler.
+
+### Update the invoice screen `T-update-invoice-screen`
+
+Remove [`R-call-prompt`](../future/invoice-reminders.md#removed) and show
+both sends. In `S-balance-changed`, the first entry must still show €400
+when the second shows €250.
+
+### Verify both contact histories `T-verify-history`
+
+Run [`S-partial-payment`](../future/invoice-reminders.md#scenarios) through
+both sends. Replay the second webhook against a sample CRM. Confirm that
+invoice activity and the CRM each show exactly two reminders after the retry.
 
 ## Gates
 
-Before enabling second emails, resolve the [launch question](../changes/second-reminder/spec.md#open-questions)
+### Confirm the launch population `G-launch-eligibility`
+
+Before enabling second emails, resolve the [launch question](../future/invoice-reminders.md#open-questions)
 and verify the selected invoices against that decision.

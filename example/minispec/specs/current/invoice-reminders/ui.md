@@ -1,14 +1,14 @@
 # Invoice reminders: UI
 
-The studio manages [automatic reminders](spec.md#requirements) from the invoice itself.
+The studio manages [automatic reminders](main.md#requirements) from the invoice itself.
 
 ## Navigation
 
 Open **Invoices**, select an invoice number and scroll to **Reminders**.
 
-## U1-invoice-detail: Invoice detail
+## Invoice detail
 
-This is the owner's view on 17 March in [S1-partial-payment](spec.md#scenarios).
+This is the owner's view on 17 March in [`S-partial-payment`](main.md#follow-up-on-a-partial-payment-s-partial-payment).
 
 ```text
 INV-042                              €400 outstanding
@@ -19,6 +19,7 @@ Reminders                              [Pause emails]
 ```
 
 - **Pause emails** changes to **Resume emails** while paused
-  (**R1-pause-reminders**).
-- **Call customer** opens the customer's contact details (**R4-call-prompt**).
+  ([`R-pause-reminders`](main.md#pause-emails-for-one-invoice-r-pause-reminders)).
+- **Call customer** opens the customer's contact details
+  ([`R-call-prompt`](main.md#prompt-the-owner-to-call-on-day-14-r-call-prompt)).
 - Paid invoices keep the activity history and hide both actions.

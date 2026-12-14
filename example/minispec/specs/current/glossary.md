@@ -1,7 +1,7 @@
 # Glossary
 
 These terms have the same meaning on invoices, in reminders and in the
-[webhook contract](contract.md).
+[webhook contract](webhooks.md).
 
 ## Outstanding balance
 
