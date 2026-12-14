@@ -31,11 +31,11 @@ its amendment and the task that implements it.
 | Specification | What happens |
 | --- | --- |
 | [`current/invoice-reminders/main.md`](specs/current/invoice-reminders/main.md) | Folio sends one email on day 7. |
-| [`future/invoice-reminders.md`](specs/future/invoice-reminders.md) | Folio would send another email on day 14 if the first went out and the invoice is still eligible. |
+| [`future/second-invoice-reminder.md`](specs/future/second-invoice-reminder.md) | Folio would send another email on day 14 if the first went out and the invoice is still eligible. |
 
 The definition of a [sent reminder](specs/current/glossary.md)
 and the [webhook contract](specs/current/webhooks.md) still apply.
-The [payment scenarios](specs/future/invoice-reminders.md)
+The [payment scenarios](specs/future/second-invoice-reminder.md)
 show how much the customer would see in the second email.
 
 ## How could we deliver it?

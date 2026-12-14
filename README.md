@@ -14,16 +14,16 @@ specs, how to review them and where to track the work.
 | Folder | Question | Example from Folio |
 | --- | --- | --- |
 | [`specs/current/`](example/minispec/specs/current/) | How does the system work today? | [The day-7 email and day-14 call prompt](example/minispec/specs/current/invoice-reminders/main.md) |
-| [`specs/future/`](example/minispec/specs/future/) | How could it evolve? | [A second email in place of the call prompt](example/minispec/specs/future/invoice-reminders.md) |
+| [`specs/future/`](example/minispec/specs/future/) | How could it evolve? | [A second email in place of the call prompt](example/minispec/specs/future/second-invoice-reminder.md) |
 | [`specs/plans/`](example/minispec/specs/plans/) | How could we deliver it? | [Coordinating the email and screen changes](example/minispec/specs/plans/second-reminder.md) |
 
 One file is enough to get started, for example `specs/current/invoice-reminders.md`.
 Name it after the subject. A payment rule, a message queue and a login
 screen all use the same [spec template](skills/minispec/SKILL.md).
 
-An early idea and an agreed change can both live in `future/`. Your team
-decides how to record approval. As you implement a change, describe what
-now works in `current/` and leave only the remaining work in `future/`.
+Your team decides how to record approval. As you implement a proposal,
+describe what now works in `current/` and leave only the remaining work
+in `future/`.
 
 ## What a spec looks like
 
@@ -53,12 +53,12 @@ a second email instead. Ask your agent to use MiniSpec.
 > Propose a second reminder on day 14. Only send it if the first went out.
 > Show what happens if the customer pays another €150 between reminders.
 
-The [proposal](example/minispec/specs/future/invoice-reminders.md)
+The [proposal](example/minispec/specs/future/second-invoice-reminder.md)
 removes the call prompt and renames the rule “Remind customers after seven
 and fourteen days”. The optional ID `R-overdue-reminder` stays the same.
 Links point to the file, so changing the heading leaves them intact.
 
-In [`S-balance-changed`](example/minispec/specs/future/invoice-reminders.md),
+In [`S-balance-changed`](example/minispec/specs/future/second-invoice-reminder.md),
 the second email shows €250 while the first entry in the invoice history
 still shows €400.
 
@@ -79,7 +79,7 @@ specs/
 │   ├── messaging.md
 │   └── webhooks.md
 ├── future/
-│   └── invoice-reminders.md     # Only the amendment
+│   └── second-invoice-reminder.md
 └── plans/
     └── second-reminder.md
 ```
@@ -96,12 +96,16 @@ An API can be a section of a spec or a subject in its own right. Folio gives
 [webhooks](example/minispec/specs/current/webhooks.md) and
 [messaging](example/minispec/specs/current/messaging.md) their own specs.
 
-The same choices apply in `future/`. Folio's amendment fits in one file
-and leaves all unmentioned rules in effect.
+## How much belongs in one proposal?
 
-For a redesign, it can be simpler to say what the new spec replaces and
-describe the intended result in full. An early idea might need only a
-paragraph and a few open questions.
+Folio's second email changes the reminder schedule, the invoice screen
+and the delivery design. One proposal links to all three files. It leaves
+one detail under **Open questions**. Should invoices that received their
+first reminder before launch qualify for the second?
+
+If the team is choosing between email and SMS, give each proposal its
+own spec and link them as alternatives. If the studio owner gets to choose
+the channel in Folio, describe that choice in one spec.
 
 ## Which specs apply?
 

@@ -24,10 +24,10 @@ Write a spec in the narrowest established scope that covers its subject. Put sha
 ## Layout
 
 - **`current/`** — How does the system work today? Describe implemented behaviour.
-- **`future/`** — How could it evolve? Ideas and agreed changes both belong here. Placement implies neither approval nor readiness for implementation.
+- **`future/`** — How could it evolve? Proposals here may still be under discussion. Don't infer approval or readiness from their location.
 - **`plans/`** — How could the work be carried out? Plans can stand alone, span subjects or be reused across environments.
 
-Use the same subject names and conventions in `current/` and `future/`. Create only what you need. A single file such as `specs/current/invoice-reminders.md` is enough.
+Use the same conventions in `current/` and `future/`. Name each spec after what it describes. Paths needn't match. A single file such as `specs/future/dark-mode.md` is enough to start.
 
 ```text
 specs/
@@ -41,7 +41,7 @@ specs/
     messaging.md
     webhooks.md
   future/
-    invoice-reminders.md
+    second-invoice-reminder.md
   plans/
     second-reminder.md
 ```
@@ -56,13 +56,15 @@ specs/
 
 ## Describing the future
 
-Link to the current subject where one exists and make clear whether omitted rules still apply.
+Describe one concrete outcome per spec. A reader should be able to tell what to implement even when some details remain under **Open questions**.
+
+One spec can change several subjects. Link to each current spec it amends or replaces and make clear what still applies.
+
+Give competing proposals separate specs and link them as alternatives. Options the product itself offers users belong together.
 
 - **Amendment** — Describe only what changes. Everything else still applies. Use **Added**, **Changed** and **Removed** where useful. Restate changed requirements in full and explain removals.
 - **Replacement** — State what the new spec replaces and describe the intended state in full within that scope.
 - **New subject** — Describe it directly.
-
-An exploratory idea may need only a sketch and open questions.
 
 ## Writing conventions
 
@@ -93,7 +95,7 @@ Email the customer when an invoice is seven days overdue and still unpaid.
 
 - As changes are implemented, update `current/` and remove the implemented parts from `future/`. Keep relevant decisions and their rationale. Drop obsolete material.
 - Verify `current/` against the implementation. If they disagree, surface the discrepancy without assuming which is correct.
-- When editing a spec, check affected scenarios, examples and related specs, including narrower scopes. Keep references accurate and flag contradictions.
+- When editing a spec, check affected scenarios, examples and related specs, including narrower scopes. Keep references accurate and flag contradictions between rules meant to apply together.
 
 ## Specification template
 

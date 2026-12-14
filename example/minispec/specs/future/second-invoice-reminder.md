@@ -1,10 +1,12 @@
 # Second invoice reminder
 
-This spec amends [invoice reminders](../current/invoice-reminders/main.md).
-All other rules stay in effect.
+Replace the day-14 call prompt with a second email so customers have
+one more chance to pay before the studio calls.
 
-Studios want to give customers one more chance to pay by email before
-deciding whether to call.
+This amends the [reminder rules](../current/invoice-reminders/main.md),
+[invoice screen](../current/invoice-reminders/ui.md) and
+[delivery design](../current/invoice-reminders/design.md).
+All other rules stay in effect.
 
 ## Non-goals
 
@@ -40,7 +42,7 @@ balance in each email.
 
 #### Prompt the owner to call on day 14 `R-call-prompt`
 
-Remove **Call customer** from the [invoice screen](../current/invoice-reminders/ui.md).
+Remove **Call customer** from the invoice screen.
 Prompting a call on the same day as the second email risks contacting
 the customer twice.
 
@@ -68,9 +70,9 @@ Each row varies one detail of `S-partial-payment`.
 
 ## Design
 
-Use the [day-7 delivery record](../current/invoice-reminders/design.md)
-to check provider acceptance. Give day 14 its own delivery record so
-retries reuse the second message and the first amount stays intact.
+Use the day-7 delivery record to check provider acceptance. Give day 14
+its own delivery record so retries reuse the second message and the
+first amount stays intact.
 
 ## Open questions
 

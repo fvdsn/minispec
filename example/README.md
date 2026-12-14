@@ -20,11 +20,11 @@ minispec/                          openspec/                         speckit/
     │   ├── messaging.md               │   └── webhooks/
     │   └── webhooks.md                └── changes/
     ├── future/                            └── second-reminder/
-    │   └── invoice-reminders.md
+    │   └── second-invoice-reminder.md
     └── plans/
 ```
 
-- **MiniSpec** uses the same subject name in `current/` and `future/`. The current reminder spec spans several files with `main.md` as its entry point. The amendment fits in one file.
+- **MiniSpec** keeps the reminder rules, screen and design in separate files under `current/`. One amendment in `future/` links to all three.
 - **OpenSpec** groups current requirements by capability and puts proposed edits inside a change.
 - **Spec Kit** gives each numbered feature its own specification, plan and tasks.
 
@@ -37,7 +37,7 @@ reminder should show €250 while the first entry still shows €400.
 | Question | MiniSpec | OpenSpec | Spec Kit |
 | --- | --- | --- | --- |
 | What happens today? | [Reminder spec](minispec/specs/current/invoice-reminders/main.md) | [Capability spec](openspec/openspec/specs/invoice-reminders/spec.md) | [First feature](speckit/specs/001-invoice-reminders/spec.md) |
-| What changes on day 14? | [Amended requirements](minispec/specs/future/invoice-reminders.md) | [Spec delta](openspec/openspec/changes/second-reminder/specs/invoice-reminders/spec.md) | [Second feature](speckit/specs/002-second-reminder/spec.md) |
-| What if the customer pays €150 more? | [Scenario `S-balance-changed`](minispec/specs/future/invoice-reminders.md) | [Modified schedule](openspec/openspec/changes/second-reminder/specs/invoice-reminders/spec.md#modified-requirements) | [Story 2](speckit/specs/002-second-reminder/spec.md#user-story-2---reconcile-the-two-contacts-priority-p2) |
+| What changes on day 14? | [Amended requirements](minispec/specs/future/second-invoice-reminder.md) | [Spec delta](openspec/openspec/changes/second-reminder/specs/invoice-reminders/spec.md) | [Second feature](speckit/specs/002-second-reminder/spec.md) |
+| What if the customer pays €150 more? | [Scenario `S-balance-changed`](minispec/specs/future/second-invoice-reminder.md) | [Modified schedule](openspec/openspec/changes/second-reminder/specs/invoice-reminders/spec.md#modified-requirements) | [Story 2](speckit/specs/002-second-reminder/spec.md#user-story-2---reconcile-the-two-contacts-priority-p2) |
 | How are retries handled? | [Messaging principles](minispec/specs/current/messaging.md) | [Outbound messaging](openspec/openspec/specs/outbound-messaging/spec.md) | [Constitution](speckit/.specify/memory/constitution.md) and [delivery records](speckit/specs/002-second-reminder/data-model.md) |
 | What work remains? | [Delivery plan](minispec/specs/plans/second-reminder.md) | [Change tasks](openspec/openspec/changes/second-reminder/tasks.md) | [Technical plan](speckit/specs/002-second-reminder/plan.md) and [story tasks](speckit/specs/002-second-reminder/tasks.md) |
