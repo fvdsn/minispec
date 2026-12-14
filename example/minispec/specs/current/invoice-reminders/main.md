@@ -1,6 +1,6 @@
 # Invoice reminders
 
-Folio emails customers about [overdue invoices](../glossary.md#overdue-day).
+Folio emails customers about [overdue invoices](../glossary.md).
 The [invoice screen](ui.md) shows when the studio should take over.
 The [delivery design](design.md) explains how Folio handles retries.
 
@@ -19,10 +19,15 @@ any reminder dates missed during the pause.
 > The owner pauses INV-042 on 9 March and resumes on 11 March. Folio sends
 > no email on 10 March and no catch-up email on 11 March.
 
+### Schedule reminders at 09:00 `R-reminder-time`
+
+Use 09:00 in the studio's time zone, even when the customer lives abroad.
+Count overdue days by the studio's calendar ([`R-studio-calendar`](../main.md)).
+
 ### Remind customers after seven days `R-overdue-reminder`
 
 Email the customer when an invoice is seven days overdue. Include the invoice
-number and the [outstanding balance](../glossary.md#outstanding-balance)
+number and the [outstanding balance](../glossary.md)
 at send time. Skip paused or paid invoices.
 
 > #### Scenario — Payment arrives just before sending `S-paid-before-send`
@@ -32,7 +37,7 @@ at send time. Skip paused or paid invoices.
 
 ### Record each reminder once `R-reminder-history`
 
-Show each [sent reminder](../glossary.md#sent-reminder) once in invoice
+Show each [sent reminder](../glossary.md) once in invoice
 activity, with its time, recipient and amount. A retry must never produce
 a duplicate email or activity entry.
 
@@ -47,19 +52,13 @@ a duplicate email or activity entry.
 From overdue day 14, show **Call customer** until the invoice is paid.
 Pausing emails leaves this prompt visible.
 
-## Constraints
-
-Schedule reminders for 09:00 in the studio's time zone. The
-[studio calendar rule `R-studio-calendar`](../main.md#count-days-in-the-studios-time-zone-r-studio-calendar)
-applies even when the customer lives abroad.
-
 ## Scenarios
 
 ### Follow up on a partial payment `S-partial-payment`
 
 1. On 10 March at 09:00, Folio emails the customer about the remaining
-   €400 ([`R-overdue-reminder`](#remind-customers-after-seven-days-r-overdue-reminder)).
+   €400 (`R-overdue-reminder`, `R-reminder-time`).
 2. The provider accepts the email. The owner sees one €400 reminder in
-   invoice activity ([`R-reminder-history`](#record-each-reminder-once-r-reminder-history)).
+   invoice activity (`R-reminder-history`).
 3. On 17 March the €400 is still outstanding. Folio shows **Call customer**
-   and sends no further email ([`R-call-prompt`](#prompt-the-owner-to-call-on-day-14-r-call-prompt)).
+   and sends no further email (`R-call-prompt`).

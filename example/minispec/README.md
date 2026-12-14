@@ -11,9 +11,8 @@ and then went quiet. What should happen on 10 March? What about 17 March?
 
 The [main spec for reminders](specs/current/invoice-reminders/main.md)
 describes the day-7 email and day-14 call prompt. A short case like
-[`S-paused-invoice`](specs/current/invoice-reminders/main.md#scenario--a-pause-spans-the-reminder-date-s-paused-invoice)
-sits under the rule it illustrates. The [partial payment walkthrough](specs/current/invoice-reminders/main.md#scenarios)
-connects three rules. The technical design and UI have their own files.
+`S-paused-invoice` sits under the rule it illustrates. The walkthrough
+`S-partial-payment` connects the schedule, reminder history and call prompt.
 
 | Question | Where to look |
 | --- | --- |
@@ -31,21 +30,19 @@ its amendment and the task that implements it.
 
 | Specification | What happens |
 | --- | --- |
-| [`current/invoice-reminders/main.md`](specs/current/invoice-reminders/main.md#remind-customers-after-seven-days-r-overdue-reminder) | Folio sends one email on day 7. |
-| [`future/invoice-reminders.md`](specs/future/invoice-reminders.md#changed) | Folio would send another email on day 14 if the first went out and the invoice is still eligible. |
+| [`current/invoice-reminders/main.md`](specs/current/invoice-reminders/main.md) | Folio sends one email on day 7. |
+| [`future/invoice-reminders.md`](specs/future/invoice-reminders.md) | Folio would send another email on day 14 if the first went out and the invoice is still eligible. |
 
-The definition of a [sent reminder](specs/current/glossary.md#sent-reminder)
+The definition of a [sent reminder](specs/current/glossary.md)
 and the [webhook contract](specs/current/webhooks.md) still apply.
-The [payment scenarios](specs/future/invoice-reminders.md#eligibility-on-17-march)
+The [payment scenarios](specs/future/invoice-reminders.md)
 show how much the customer would see in the second email.
 
 ## How could we deliver it?
 
-In the [delivery plan](specs/plans/second-reminder.md),
-[`T-schedule-follow-up`](specs/plans/second-reminder.md#schedule-the-follow-up-t-schedule-follow-up)
-and [`T-update-invoice-screen`](specs/plans/second-reminder.md#update-the-invoice-screen-t-update-invoice-screen)
-can run in parallel. Before launch, [`G-launch-eligibility`](specs/plans/second-reminder.md#confirm-the-launch-population-g-launch-eligibility)
-requires a decision about invoices that received their first reminder
-before the change.
+In the [delivery plan](specs/plans/second-reminder.md), `T-schedule-follow-up`
+and `T-update-invoice-screen` can run in parallel. Before launch,
+`G-launch-eligibility` requires a decision about invoices that received
+their first reminder before the change.
 
 [Compare MiniSpec, OpenSpec and GitHub Spec Kit](../).

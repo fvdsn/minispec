@@ -18,12 +18,12 @@ bookkeeper records it.
 ### Calculate the unpaid balance `R-invoice-balance`
 
 Show the invoice total less all recorded payments as the
-[outstanding balance](glossary.md#outstanding-balance).
+[outstanding balance](glossary.md).
 
 ### Stop follow-up at settlement `R-paid-invoice`
 
 Mark an invoice paid as soon as its outstanding balance reaches zero.
-Exclude paid invoices from [overdue follow-up](invoice-reminders/main.md#requirements).
+Exclude paid invoices from [overdue follow-up](invoice-reminders/main.md).
 
 ### Count days in the studio's time zone `R-studio-calendar`
 

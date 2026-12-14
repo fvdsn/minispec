@@ -19,10 +19,11 @@ specs, how to review them and where to track the work.
 
 One file is enough to get started, for example `specs/current/invoice-reminders.md`.
 Name it after the subject. A payment rule, a message queue and a login
-screen all use the same [spec template](skills/minispec/SKILL.md#specification-template).
+screen all use the same [spec template](skills/minispec/SKILL.md).
 
 An early idea and an agreed change can both live in `future/`. Your team
-decides how to record approval.
+decides how to record approval. As you implement a change, describe what
+now works in `current/` and leave only the remaining work in `future/`.
 
 ## What a spec looks like
 
@@ -30,13 +31,13 @@ Suppose you maintain [Folio](example/minispec/), an invoicing app for small
 studios. A customer owes €400. What happens if the bookkeeper records the
 payment one minute before a reminder goes out?
 
-The [reminder spec](example/minispec/specs/current/invoice-reminders/main.md#remind-customers-after-seven-days-r-overdue-reminder)
+The [reminder spec](example/minispec/specs/current/invoice-reminders/main.md)
 puts that case right under the rule.
 
 ### Remind customers after seven days `R-overdue-reminder`
 
 Email the customer when an invoice is seven days overdue. Include the invoice
-number and the [outstanding balance](example/minispec/specs/current/glossary.md#outstanding-balance)
+number and the [outstanding balance](example/minispec/specs/current/glossary.md)
 at send time. Skip paused or paid invoices.
 
 > #### Scenario — Payment arrives just before sending `S-paid-before-send`
@@ -53,11 +54,11 @@ a second email instead. Ask your agent to use MiniSpec.
 > Show what happens if the customer pays another €150 between reminders.
 
 The [proposal](example/minispec/specs/future/invoice-reminders.md)
-changes the schedule and removes the call prompt. The heading now reads
-“Remind customers after seven and fourteen days”. The optional ID
-[`R-overdue-reminder`](example/minispec/specs/future/invoice-reminders.md#changed)
-stays the same across both versions.
-In the [partial payment scenario](example/minispec/specs/future/invoice-reminders.md#eligibility-on-17-march),
+removes the call prompt and renames the rule “Remind customers after seven
+and fourteen days”. The optional ID `R-overdue-reminder` stays the same.
+Links point to the file, so changing the heading leaves them intact.
+
+In [`S-balance-changed`](example/minispec/specs/future/invoice-reminders.md),
 the second email shows €250 while the first entry in the invoice history
 still shows €400.
 
@@ -84,8 +85,8 @@ specs/
 ```
 
 Each `main.md` holds the rules that belong at that level. In Folio,
-[how to calculate a balance](example/minispec/specs/current/main.md#requirements)
-applies across the product. [What happens on a retry](example/minispec/specs/current/invoice-reminders/main.md#record-each-reminder-once-r-reminder-history)
+[how to calculate a balance](example/minispec/specs/current/main.md)
+applies across the product. [What happens on a retry](example/minispec/specs/current/invoice-reminders/main.md)
 belongs with reminders. The [design](example/minispec/specs/current/invoice-reminders/design.md)
 explains how Folio prevents duplicate emails.
 
@@ -105,8 +106,8 @@ paragraph and a few open questions.
 ## Which specs apply?
 
 Each `specs/` directory covers its parent directory and everything below it.
-One at the project root can cover the whole project. Larger projects can
-also keep local specs alongside the code they describe.
+For a given file, the agent looks for specs from the file's directory up
+to and including the workspace root.
 
 ```text
 folio/
@@ -151,7 +152,7 @@ can validate specs and changes, report progress and archive completed changes.
 | Changing a rule | Keep its ID. Use **Added**, **Changed** and **Removed** for small edits or describe a replacement in full. | Match the requirement heading. A modified block includes the full rule and its scenarios. |
 | Planning | A plan can stand alone, span changes or be reused across environments. | Each change has a task list with trackable checkboxes. |
 | Checking specs | The skill asks the agent to check related specs, verify current behaviour against the code and flag discrepancies. | The CLI checks the structure of specs and proposed changes. |
-| After implementation | Your team decides when and how to update `current/`, including any design decisions worth keeping. | The archive workflow can merge the proposed edits into the current specs and archive the change folder. |
+| After implementation | Update `current/` and remove implemented changes from `future/`. Keep relevant decisions and their rationale. | The archive workflow can merge the proposed edits into the current specs and archive the change folder. |
 
 MiniSpec has no CLI, task tracker or automatic merge step. Compare the
 [second reminder in both formats](example/openspec/#follow-one-edit)

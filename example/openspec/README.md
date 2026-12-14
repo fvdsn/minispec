@@ -19,9 +19,9 @@ on 17 March if the customer still owes €400?**
 | What to look for | MiniSpec | OpenSpec |
 | --- | --- | --- |
 | Balance and overdue days | [Project rules](../minispec/specs/current/main.md) and [glossary](../minispec/specs/current/glossary.md) | [Invoicing](openspec/specs/invoicing/spec.md) defines both terms alongside the rules |
-| Current reminders | [Requirements](../minispec/specs/current/invoice-reminders/main.md#requirements), [scenarios](../minispec/specs/current/invoice-reminders/main.md#scenarios) and [screen](../minispec/specs/current/invoice-reminders/ui.md) | [Invoice reminders](openspec/specs/invoice-reminders/spec.md) groups scenarios and the screen example under individual requirements |
+| Current reminders | [Requirements and scenarios](../minispec/specs/current/invoice-reminders/main.md) and [screen](../minispec/specs/current/invoice-reminders/ui.md) | [Invoice reminders](openspec/specs/invoice-reminders/spec.md) groups scenarios and the screen example under individual requirements |
 | Retries and CRM events | [Messaging principles](../minispec/specs/current/messaging.md) and [webhook contract](../minispec/specs/current/webhooks.md) | [Outbound messaging](openspec/specs/outbound-messaging/spec.md) and [webhooks](openspec/specs/webhooks/spec.md) each have a capability spec |
-| Second reminder | [Requirements](../minispec/specs/future/invoice-reminders.md#requirements) and [amended scenarios](../minispec/specs/future/invoice-reminders.md#eligibility-on-17-march) | [Proposal](openspec/changes/second-reminder/proposal.md) explains why and [spec delta](openspec/changes/second-reminder/specs/invoice-reminders/spec.md) gives the exact edits |
+| Second reminder | [Amended requirements and scenarios](../minispec/specs/future/invoice-reminders.md) | [Proposal](openspec/changes/second-reminder/proposal.md) explains why and [spec delta](openspec/changes/second-reminder/specs/invoice-reminders/spec.md) gives the exact edits |
 | How to deliver it | [Reminder design](../minispec/specs/current/invoice-reminders/design.md) and [standalone plan](../minispec/specs/plans/second-reminder.md) | [Design](openspec/changes/second-reminder/design.md) and [tracked tasks](openspec/changes/second-reminder/tasks.md) belong to the change |
 
 ## Follow one edit
@@ -30,7 +30,7 @@ Start with the two versions of the second reminder. Both restate the
 complete scheduling rule. The difference is easiest to see in the scenarios.
 
 **MiniSpec** keeps the ID `R-overdue-reminder`. The amendment to
-[`S-partial-payment`](../minispec/specs/future/invoice-reminders.md#scenarios)
+[`S-partial-payment`](../minispec/specs/future/invoice-reminders.md)
 picks up after 10 March and gives the story a new ending.
 
 **OpenSpec** matches the requirement by its heading, `Overdue reminder schedule`.

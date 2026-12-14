@@ -3,8 +3,8 @@ name: minispec
 description: >-
   Use MiniSpec when reading, writing or updating project specs, including requirements,
   scenarios, UI specs, interface contracts, technical designs, plans, architecture decisions and glossaries.
-  When changing behaviour, check relevant specs in all applicable specs/
-  directories, including those in parent projects.
+  When changing behaviour, check all applicable specs/ directories up to
+  the workspace root.
 ---
 
 # MiniSpec
@@ -15,7 +15,7 @@ Use the simplest representation that makes the intent clear. Follow the project'
 
 ## Scope
 
-A `specs/` directory covers its parent directory and the entire subtree. For each affected path, consider the relevant specs at every enclosing level.
+A `specs/` directory covers its parent directory and the entire subtree. Look for `specs/` from each affected directory up to and including the workspace root.
 
 Scopes are cumulative. Local specs may extend or refine broader rules. If two applicable specs contradict each other, flag both rules. Neither takes precedence by location.
 
@@ -23,8 +23,8 @@ Write a spec in the narrowest established scope that covers its subject. Put sha
 
 ## Layout
 
-- **`current/`** — How does the system work today? Describe the implementation and preserve relevant decisions and rationale.
-- **`future/`** — How could it evolve? Ideas, agreed changes and partially implemented work belong here regardless of approval status.
+- **`current/`** — How does the system work today? Describe implemented behaviour.
+- **`future/`** — How could it evolve? Ideas and agreed changes both belong here. Placement implies neither approval nor readiness for implementation.
 - **`plans/`** — How could the work be carried out? Plans can stand alone, span subjects or be reused across environments.
 
 Use the same subject names and conventions in `current/` and `future/`. Create only what you need. A single file such as `specs/current/invoice-reminders.md` is enough.
@@ -68,7 +68,7 @@ An exploratory idea may need only a sketch and open questions.
 
 - Follow the title with a short summary linking to related specs. Status and date metadata are optional. Put unresolved questions last under `## Open questions`.
 - Use the project's glossary and the names people will find in the product and code.
-- State each fact once. Use relative Markdown links to reference it across files. Links can cross scopes in any direction without extending the scope of a rule.
+- State each fact once. Link to files using relative paths without heading anchors. Links can cross scopes in any direction without extending the scope of a rule.
 
 ## Identifiers
 
@@ -87,17 +87,17 @@ Email the customer when an invoice is seven days overdue and still unpaid.
 - For new IDs, use a type prefix and a descriptive kebab-case slug. Use `R-` for requirements, `S-` for scenarios, `D-` for decisions, `T-` for tasks and `G-` for gates. Respect existing project and external IDs.
 - Add a number after the prefix letter only when it conveys meaning, such as execution order (`T1-stop-workers`, `T2-drain-queue`). Resolve collisions with clearer slugs.
 - Each `specs/` directory is an independent namespace. Check new IDs across its `current/`, `future/` and `plans/`. An ID always denotes one logical item. Keep it when the item is revised, renamed or moved, including when a future spec amends a current rule.
-- Use the full ID in documents and agent responses. When ambiguous, qualify the reference with actual directory names, e.g. `frontend/R-invoice-validation` or `billing/backend/R-invoice-validation`. The qualifier stays outside the ID.
+- Use the full ID in documents and agent responses. Within a file, write `R-overdue-reminder`. Across files, link to the relevant version, e.g. ``[`R-overdue-reminder`](../current/invoice-reminders/main.md)``. Where a bare ID is ambiguous, give its workspace-relative file path alongside it.
 
 ## Consistency
 
-- When editing a spec, check related specs for inconsistencies, including narrower scopes affected by a shared rule.
-- Verify `current/` against the implementation. For partially implemented work, describe what works today in `current/` and what remains in `future/`.
-- If a spec's description of current behaviour conflicts with the implementation, flag the discrepancy without assuming which is correct.
+- As changes are implemented, update `current/` and remove the implemented parts from `future/`. Keep relevant decisions and their rationale. Drop obsolete material.
+- Verify `current/` against the implementation. If they disagree, surface the discrepancy without assuming which is correct.
+- When editing a spec, check affected scenarios, examples and related specs, including narrower scopes. Keep references accurate and flag contradictions.
 
 ## Specification template
 
-Use the same headings and relative order for any subject. Omit sections that don't apply, adjust heading depth and add sections as needed.
+Choose only the headings you need, in this relative order. Adjust heading depth and add sections as needed.
 
 ```markdown
 # <Subject>
@@ -108,7 +108,6 @@ Use the same headings and relative order for any subject. Omit sections that don
 ## Non-goals
 ## Glossary
 ## Requirements
-## Constraints
 ## Scenarios
 ## Interfaces
 ## UI
@@ -119,9 +118,9 @@ Use the same headings and relative order for any subject. Omit sections that don
 ```
 
 - **Glossary** defines terms where they apply. Give each term a heading in alphabetical order and distinguish similar terms. Extract it to `glossary.md` when useful.
-- **Requirements** describe what must hold in verifiable terms, including technical guarantees. **Design** explains the choices, rationale and exceptions, with diagrams where useful. Preventing duplicate emails is a requirement. Reusing a message ID on retry is a design choice.
+- **Requirements** describe what must hold in verifiable terms, including constraints and technical guarantees. **Design** explains the choices, rationale and exceptions, with diagrams where useful. Preventing duplicate emails is a requirement. Reusing a message ID on retry is a design choice.
 - **Scenarios** can sit beside a rule or cover several rules. Put a short inline scenario in a blockquote with a labelled heading. Give a walkthrough its own heading and cite the requirements it covers. Related cases can use a table with `Scenario`, `Expected` and an optional `ID` column.
-- **Interfaces** describe guarantees for consumers. Use **Scope**, **Structure**, **Behaviour**, **Constraints**, **Errors** and **Compatibility** as needed. Link to authoritative schemas.
+- **Interfaces** describe guarantees for consumers. Use **Scope**, **Structure**, **Behaviour**, **Errors** and **Compatibility** as needed. Link to authoritative schemas.
 - **UI** covers navigation, then each screen's layout, states and interactions.
 
 ## Plans
