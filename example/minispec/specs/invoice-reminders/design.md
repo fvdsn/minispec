@@ -2,7 +2,7 @@
 
 A scheduler finds eligible invoices. A worker sends the emails and records
 the result for the [invoice screen](ui.md) and [webhook subscribers](../contract.md).
-The [reminder requirements](prd.md) define eligibility.
+The [reminder requirements](spec.md#requirements) define eligibility.
 
 ## Approach
 
@@ -13,7 +13,7 @@ the invoice and scheduled overdue day. Concurrent workers use the same record.
 The email provider treats that ID as an idempotency key. If the response is
 lost, the worker retries the saved message with the same key
 ([A1-stable-identity](../architecture/messaging.md)). This covers
-[S4-retried-send](scenarios.md).
+[S4-retried-send](spec.md#scenario-s4-retried-send).
 
 On provider acceptance, the first transition to sent writes one activity
 entry and one `reminder.sent` event together

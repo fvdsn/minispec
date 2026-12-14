@@ -6,7 +6,7 @@ in the customer's contact history.
 
 ## Structure
 
-The [partial payment example](invoice-reminders/scenarios.md) produces this
+The [partial payment example](invoice-reminders/spec.md#scenarios) produces this
 event on 10 March.
 
 ```json

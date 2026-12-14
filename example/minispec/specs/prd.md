@@ -18,6 +18,6 @@ bookkeeper records it.
 - **R1-invoice-balance** Show the invoice total less all recorded payments as
   the [outstanding balance](glossary.md#outstanding-balance).
 - **R2-paid-invoice** Mark an invoice paid as soon as its outstanding balance
-  reaches zero. Exclude paid invoices from [overdue follow-up](invoice-reminders/prd.md).
+  reaches zero. Exclude paid invoices from [overdue follow-up](invoice-reminders/spec.md#requirements).
 - **R3-studio-calendar** Use the studio's local calendar for due dates and
   overdue days, including across daylight saving changes.

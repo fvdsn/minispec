@@ -1,7 +1,7 @@
 # Second invoice reminder: plan
 
-Deliver the [second reminder](../changes/second-reminder/prd.md) using the
-existing [delivery records](../invoice-reminders/design.md) and
+Deliver the [second reminder](../changes/second-reminder/spec.md) using the
+proposed [delivery design](../changes/second-reminder/spec.md#design) and existing
 [webhook contract](../contract.md).
 
 ## Overview
@@ -18,7 +18,7 @@ the scheduler selects. The email copy and screen changes can proceed without it.
 ## Tasks
 
 - Add the day-14 eligibility check. Verify the four
-  [eligibility cases](../changes/second-reminder/scenarios.md) against the scheduler.
+  [eligibility cases](../changes/second-reminder/spec.md#eligibility-on-17-march) against the scheduler.
 - Show both sends in the activity history and remove the call prompt.
   Check that recording a payment leaves earlier entries intact.
 - Replay the second webhook against a sample CRM. Confirm the customer
@@ -26,5 +26,5 @@ the scheduler selects. The email copy and screen changes can proceed without it.
 
 ## Gates
 
-Before enabling second emails, resolve the [launch question](../changes/second-reminder/prd.md#open-questions)
+Before enabling second emails, resolve the [launch question](../changes/second-reminder/spec.md#open-questions)
 and verify the selected invoices against that decision.

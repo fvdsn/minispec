@@ -1,26 +1,41 @@
-# Folio
+# Folio in three spec formats
 
-Folio is a fictional invoicing app for small studios. This example contains
-only the specs. Start with the [product overview](specs/prd.md).
+[MiniSpec](minispec/) · [OpenSpec](openspec/) · [GitHub Spec Kit](speckit/)
 
-Studio Lark sent an invoice for €600, due on 3 March. The customer paid €200
-and then went quiet. What should happen on 10 March? What about 17 March?
+All three projects document the same fictional invoicing app. Folio emails
+a reminder seven days after an invoice is due. On day 14 it prompts the
+studio to call. The proposed change replaces that prompt with a second email.
 
-| Question | Where to look |
-| --- | --- |
-| What does Folio do today? | [Reminder requirements](specs/invoice-reminders/prd.md) and [worked scenarios](specs/invoice-reminders/scenarios.md) |
-| What does the studio see? | [Invoice screen](specs/invoice-reminders/ui.md) |
-| Can a retry send the same email twice? | [Reminder design](specs/invoice-reminders/design.md) and [messaging principles](specs/architecture/messaging.md) |
-| How does the studio's CRM find out? | [Webhook contract](specs/contract.md) |
-| What counts as a sent reminder? | [Glossary](specs/glossary.md) |
+## Project layouts
 
-## Proposed change
+Each folder is a separate project root. The trees show the main directories.
 
-Studio Lark wants a second email instead of a prompt to call the customer.
-Compare **R2-overdue-reminder** in the [current requirements](specs/invoice-reminders/prd.md)
-and the [proposal](specs/changes/second-reminder/prd.md). The ID stays the
-same, but the outcome on 17 March changes.
+```text
+minispec/                      openspec/                         speckit/
+└── specs/                     └── openspec/                     ├── .specify/
+    ├── architecture/              ├── specs/                    │   └── memory/
+    ├── invoice-reminders/         │   ├── invoicing/            └── specs/
+    ├── changes/                   │   ├── invoice-reminders/        ├── 001-invoice-reminders/
+    │   └── second-reminder/       │   ├── outbound-messaging/       └── 002-second-reminder/
+    └── plans/                     │   └── webhooks/
+                                   └── changes/
+                                       └── second-reminder/
+```
 
-The [proposed scenarios](specs/changes/second-reminder/scenarios.md) cover
-payments between reminders. The [delivery plan](specs/plans/second-reminder.md)
-shows which parts can be built independently.
+- **MiniSpec** groups specs by subject. The current reminder spec links to separate design and UI files. The proposal fits in one file.
+- **OpenSpec** groups current requirements by capability and puts proposed edits inside a change.
+- **Spec Kit** gives each numbered feature its own specification, plan and tasks.
+
+## Follow one invoice
+
+Studio Lark invoices a customer for €600. After a €200 payment the first
+reminder shows €400. If the customer pays another €150, the proposed second
+reminder should show €250 while the first entry still shows €400.
+
+| Question | MiniSpec | OpenSpec | Spec Kit |
+| --- | --- | --- | --- |
+| What happens today? | [Reminder spec](minispec/specs/invoice-reminders/spec.md#requirements) | [Capability spec](openspec/openspec/specs/invoice-reminders/spec.md) | [First feature](speckit/specs/001-invoice-reminders/spec.md) |
+| What changes on day 14? | [Amended requirements](minispec/specs/changes/second-reminder/spec.md#requirements) | [Spec delta](openspec/openspec/changes/second-reminder/specs/invoice-reminders/spec.md) | [Second feature](speckit/specs/002-second-reminder/spec.md) |
+| What if the customer pays €150 more? | [Scenario S6](minispec/specs/changes/second-reminder/spec.md#eligibility-on-17-march) | [Modified schedule](openspec/openspec/changes/second-reminder/specs/invoice-reminders/spec.md#modified-requirements) | [Story 2](speckit/specs/002-second-reminder/spec.md#user-story-2---reconcile-the-two-contacts-priority-p2) |
+| How are retries handled? | [Messaging principles](minispec/specs/architecture/messaging.md) | [Outbound messaging](openspec/openspec/specs/outbound-messaging/spec.md) | [Constitution](speckit/.specify/memory/constitution.md) and [delivery records](speckit/specs/002-second-reminder/data-model.md) |
+| What work remains? | [Delivery plan](minispec/specs/plans/second-reminder.md) | [Change tasks](openspec/openspec/changes/second-reminder/tasks.md) | [Technical plan](speckit/specs/002-second-reminder/plan.md) and [story tasks](speckit/specs/002-second-reminder/tasks.md) |

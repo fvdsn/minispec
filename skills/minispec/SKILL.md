@@ -11,7 +11,7 @@ description: >-
 
 MiniSpec defines how to organise and write specifications. The project decides when to write them and how to plan, track, review and deliver work.
 
-Follow the project's existing conventions and use MiniSpec to fill the gaps. Create only the documents the work needs.
+Follow the project's existing conventions and use MiniSpec to fill the gaps.
 
 ## Layout
 
@@ -22,20 +22,17 @@ specs/
   glossary.md
   architecture/
     api.md
-  invoice-reminders/          # feature
-    prd.md
-    scenarios.md
+  invoice-reminders/
+    spec.md                   # requirements and scenarios
+    design.md
     ui.md
-    design.md
-  event-bus/                  # technical component
-    design.md
   changes/
-    reminder-escalation/      # proposed change to invoice reminders
-      prd.md
+    second-reminder/
+      spec.md                 # entire proposal
     pubsub-to-kafka/          # proposed technical change
       design.md
   plans/
-    reminder-escalation.md    # plan for one change
+    second-reminder.md        # plan for one change
     messaging-migration/      # plan with supporting documents
       plan.md
       cutover-runbook.md
@@ -50,14 +47,20 @@ Place `specs/` at the project or package root. The nearest enclosing project or 
 - **Changes** describe intended modifications, one per `specs/changes/<slug>/`. They may be only partially implemented.
 - **Plans** describe how to carry out work. Use `specs/plans/<slug>.md`, or `specs/plans/<slug>/plan.md` when the plan needs supporting files. Match the change slug when the plan covers a single change.
 
-For large specs, keep the standard file as the entry point and link to details in a matching subfolder, e.g. `design.md` and `design/database.md`. Keep supporting material alongside the relevant document or link to it where it already lives. Follow project conventions for specialised documents such as runbooks.
+## Organising a spec
+
+For both reference and changes, choose the layout that makes the subject easiest to read and maintain. Combine aspects in `spec.md`, split them into the files named below, or mix both. If present, `spec.md` is the entry point and links to any separate aspects.
+
+Use the same terminology, headings and IDs in every layout. In `spec.md`, use the product sections directly and group other aspects under `## Design`, `## Scenarios`, `## UI` or `## Contract`. Adjust heading depth to fit. When moving content, preserve IDs and update links.
+
+For extensive detail, link to a matching subfolder, e.g. `design.md` and `design/database.md`. Follow project conventions for specialised documents such as runbooks.
 
 ## Shared format
 
 - Follow the title with a short summary linking to related specs. Status and date metadata are optional. In changes and plans, put unresolved questions last under `## Open questions`.
 - Make requirements verifiable, with acceptance criteria or a scenario reference where useful.
 - Use the project's glossary and the names people will find in the product and code.
-- State each fact in one place. Link to the owning document elsewhere and use the full ID when citing an item.
+- State each fact once. Link to its section or file and use the full ID when citing an item.
 - Give requirements (`R2-overdue-reminder`), scenarios (`S1-manual-reminder`), screens (`U1-invoice-form`) and principles (`A3-queue-mail`) stable IDs. Number each kind within its folder, or within its topic file for principles. Keep the ID when revising an item.
 
 ## Consistency
@@ -66,11 +69,11 @@ For large specs, keep the standard file as the entry point and link to details i
 - When updating reference documents, verify them against the implementation.
 - If a spec's description of current behaviour conflicts with the implementation, flag the discrepancy without assuming which is correct.
 
-## Document templates
+## Templates
 
-Use the heading names and order below. Replace placeholders, omit sections that don't apply and add others as needed. The content and subheadings within each section are free-form.
+Keep the heading names and relative order below. Omit sections that don't apply and add others as needed.
 
-### `prd.md`
+### Product requirements (`prd.md`)
 
 Put product requirements here. Goals describe success, non-goals clarify scope and constraints capture hard limits.
 
@@ -85,7 +88,7 @@ Put product requirements here. Goals describe success, non-goals clarify scope a
 ## Constraints
 ```
 
-### `design.md`
+### Design (`design.md`)
 
 Keep technical requirements and feature-specific decisions here. A purely technical change needs no PRD.
 
@@ -101,9 +104,11 @@ Keep technical requirements and feature-specific decisions here. A purely techni
 ## Risks
 ```
 
-### `scenarios.md`
+### Scenarios (`scenarios.md`)
 
-Give each walkthrough its own section. For short cases, group related rows under a topic heading with columns `ID`, `Scenario` and `Expected`. Link the requirements covered.
+Short scenarios can sit directly under a requirement. Put the whole scenario in a blockquote headed `> #### Scenario S<n>-<slug>`.
+
+Group shared walkthroughs under **Scenarios** or in `scenarios.md` and reference the requirements they cover. For related cases, a table with columns `ID`, `Scenario` and `Expected` works well.
 
 ```markdown
 # <Title>: scenarios
@@ -111,7 +116,7 @@ Give each walkthrough its own section. For short cases, group related rows under
 ## S<n>-<slug>: <Goal>
 ```
 
-### `ui.md`
+### UI (`ui.md`)
 
 Describe how users move between screens, then give each screen its own section for layout, states and interactions.
 
@@ -122,7 +127,7 @@ Describe how users move between screens, then give each screen its own section f
 ## U<n>-<slug>: <Screen name>
 ```
 
-### `contract.md`
+### Contract (`contract.md`)
 
 Describe the interface and guarantees consumers rely on. Link to authoritative schemas or interface documentation instead of duplicating them.
 

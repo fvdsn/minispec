@@ -1,6 +1,6 @@
 # Invoice reminders: UI
 
-The studio manages [automatic reminders](prd.md) from the invoice itself.
+The studio manages [automatic reminders](spec.md#requirements) from the invoice itself.
 
 ## Navigation
 
@@ -8,7 +8,7 @@ Open **Invoices**, select an invoice number and scroll to **Reminders**.
 
 ## U1-invoice-detail: Invoice detail
 
-This is the owner's view on 17 March in [S1-partial-payment](scenarios.md).
+This is the owner's view on 17 March in [S1-partial-payment](spec.md#scenarios).
 
 ```text
 INV-042                              €400 outstanding
