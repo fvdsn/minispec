@@ -27,11 +27,9 @@ never refer to an email that was skipped or is still queued.
 #### Remind customers after seven and fourteen days `R-overdue-reminder`
 
 Email the customer when an invoice is seven days overdue and again at
-fourteen days if `R-first-send-required` holds. Use the same send time
-([`R-reminder-time`](../current/invoice-reminders/main.md)) for both.
-Check the pause state and outstanding balance before each send. Skip
-paused or paid invoices. Include the invoice number and current outstanding
-balance in each email.
+fourteen days if `R-first-send-required` holds. Both emails follow the
+[existing rules](../current/invoice-reminders/main.md) for timing,
+eligibility and content.
 
 > #### Scenario — Payment arrives just before sending `S-paid-before-send`
 >

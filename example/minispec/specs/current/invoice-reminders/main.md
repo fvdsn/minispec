@@ -26,14 +26,22 @@ Count overdue days by the studio's calendar ([`R-studio-calendar`](../main.md)).
 
 ### Remind customers after seven days `R-overdue-reminder`
 
-Email the customer when an invoice is seven days overdue. Include the invoice
-number and the [outstanding balance](../glossary.md)
-at send time. Skip paused or paid invoices.
+Email the customer when an invoice is seven days overdue.
+
+### Skip paused or paid invoices `R-reminder-eligibility`
+
+Before each send, check whether reminders are paused or the invoice is
+paid. If either is true, skip the email.
 
 > #### Scenario — Payment arrives just before sending `S-paid-before-send`
 >
 > The bookkeeper records the final €400 at 08:59 on 10 March. Folio sends
 > no reminder at 09:00 and shows no call prompt on 17 March.
+
+### Show the amount due `R-reminder-content`
+
+Include the invoice number and the [outstanding balance](../glossary.md)
+at send time in each reminder email.
 
 ### Record each reminder once `R-reminder-history`
 
@@ -57,7 +65,7 @@ Pausing emails leaves this prompt visible.
 ### Follow up on a partial payment `S-partial-payment`
 
 1. On 10 March at 09:00, Folio emails the customer about the remaining
-   €400 (`R-overdue-reminder`, `R-reminder-time`).
+   €400 (`R-overdue-reminder`, `R-reminder-time`, `R-reminder-content`).
 2. The provider accepts the email. The owner sees one €400 reminder in
    invoice activity (`R-reminder-history`).
 3. On 17 March the €400 is still outstanding. Folio shows **Call customer**

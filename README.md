@@ -21,9 +21,13 @@ One file is enough to get started, for example `specs/current/invoice-reminders.
 Name it after the subject. A payment rule, a message queue and a login
 screen all use the same [spec template](skills/minispec/SKILL.md).
 
-Your team decides how to record approval. As you implement a proposal,
-describe what now works in `current/` and leave only the remaining work
-in `future/`.
+Your team decides how to record approval. Agents implement or design
+towards a proposal only when asked. As you implement it, describe what
+now works in `current/` and leave only the remaining work in `future/`.
+
+If you keep a plan in the project, put it in `specs/plans/` and link to
+the specs it covers. Your team chooses the format. A roadmap can be as
+simple as an ordered list of links.
 
 ## What a spec looks like
 
@@ -34,11 +38,10 @@ payment one minute before a reminder goes out?
 The [reminder spec](example/minispec/specs/current/invoice-reminders/main.md)
 puts that case right under the rule.
 
-### Remind customers after seven days `R-overdue-reminder`
+### Skip paused or paid invoices `R-reminder-eligibility`
 
-Email the customer when an invoice is seven days overdue. Include the invoice
-number and the [outstanding balance](example/minispec/specs/current/glossary.md)
-at send time. Skip paused or paid invoices.
+Before each send, check whether reminders are paused or the invoice is
+paid. If either is true, skip the email.
 
 > #### Scenario — Payment arrives just before sending `S-paid-before-send`
 >
@@ -54,9 +57,10 @@ a second email instead. Ask your agent to use MiniSpec.
 > Show what happens if the customer pays another €150 between reminders.
 
 The [proposal](example/minispec/specs/future/second-invoice-reminder.md)
-removes the call prompt and renames the rule “Remind customers after seven
-and fourteen days”. The optional ID `R-overdue-reminder` stays the same.
-Links point to the file, so changing the heading leaves them intact.
+removes the call prompt and changes the schedule from “Remind customers
+after seven days” to “Remind customers after seven and fourteen days”.
+The schedule keeps its ID `R-overdue-reminder`. The eligibility rule
+above still applies to both emails.
 
 In [`S-balance-changed`](example/minispec/specs/future/second-invoice-reminder.md),
 the second email shows €250 while the first entry in the invoice history
@@ -131,7 +135,9 @@ to the shared contract can affect both sides.
 **Scopes are cumulative.** The API might require amounts in cents while
 the editor displays euros. Those rules fit together. If the editor spec
 also says to *send* euros to that API, the agent flags the conflict.
-Neither spec wins by location.
+Neither spec wins by location. The same principle applies to IDs.
+The frontend and backend can each define `R-validation` independently.
+A shared rule needs a distinct ID because it applies to both.
 
 ## MiniSpec and OpenSpec
 
@@ -197,7 +203,7 @@ Pick one feature in an existing project and ask your agent to document it.
 
 Existing project conventions take precedence. You can adopt MiniSpec one
 spec at a time. [Read the skill](skills/minispec/SKILL.md) for the full
-set of conventions and templates.
+set of conventions or explore the [design decisions](DECISIONS.md).
 
 ## License
 

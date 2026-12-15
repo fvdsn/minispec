@@ -40,9 +40,11 @@ show how much the customer would see in the second email.
 
 ## How could we deliver it?
 
-In the [delivery plan](specs/plans/second-reminder.md), `T-schedule-follow-up`
-and `T-update-invoice-screen` can run in parallel. Before launch,
-`G-launch-eligibility` requires a decision about invoices that received
-their first reminder before the change.
+Folio's team uses task and gate IDs in its [delivery plan](specs/plans/second-reminder.md).
+MiniSpec leaves the format and IDs to each team.
+
+`T-schedule-follow-up` and `T-update-invoice-screen` can run in parallel.
+Before launch, `G-launch-eligibility` requires a decision about invoices
+that received their first reminder before the change.
 
 [Compare MiniSpec, OpenSpec and GitHub Spec Kit](../).

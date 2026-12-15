@@ -45,7 +45,9 @@ to the first spec. A code change alone creates no obligation to write one.
 to write requirements and design documents. We kept the choices they would
 otherwise make differently across projects. This leaves room for better
 writing practices as models improve. Claude Code, Codex and standalone
-installations share the same MIT-licensed Markdown skill.
+installations share the same MIT-licensed Markdown skill. We kept short
+examples where they help readers make a choice, such as distinguishing
+a design decision from a requirement. The longer rationale lives here.
 
 **Compare formats using the same problem.** The [Folio examples](example/)
 give MiniSpec, OpenSpec and Spec Kit the same fictional invoice, partial
@@ -70,15 +72,23 @@ later chose `future/` over `proposed/` for the same reason. We rejected
 `in-progress/` because starting or pausing work would require moving files
 just to keep their status accurate. We also dropped the convention that
 plan checkboxes determine status. Teams can keep decisions and progress
-where they already review and track work.
+where they already review and track work. Agents should implement or design
+towards a proposal only when asked. Designing for a possibility can add
+complexity even if the feature never ships.
 
 **Give plans an independent home.** A migration plan can serve several
 environments, span multiple changes or stand alone. The original template
 ended every plan with a step that merged the change into the reference
 docs and deleted the plan. That would discard the runbook after the first
-environment. We gave plans their own `plans/` directory and a light structure
-for dependencies, tasks and gates. Teams choose how to group work, track
-progress and retain plans.
+environment. Plans live in `specs/plans/` and link to the specs they serve.
+
+**Leave the inside of a plan to the project.** A roadmap can be an ordered
+list of links. A migration runbook might need phases, checks and rollback
+instructions. Our template singled out dependencies, tasks and gates
+without a good reason to favour those over other ways to organise work.
+We kept the single-file and `main.md` conventions and dropped the template
+and plan-specific ID prefixes. A separate planning skill can wait until
+we have more real plans to compare.
 
 **Organise by subject.** Grouping files by document type would scatter a
 feature's requirements, scenarios and screen layouts. Numbering feature
@@ -136,6 +146,11 @@ both belong under Requirements. We folded Constraints into Requirements
 because sending at 09:00 is just as testable as sending on day seven.
 Preventing duplicate emails is a guarantee. Reusing the same message ID
 on retry is a design decision whose rationale is worth preserving.
+
+**Separate rules that change independently.** Adding a second reminder
+changes the schedule. It needn't restate which invoices qualify or what
+the email contains. Keeping those rules separate makes the amendment
+smaller and gives it fewer ways to reintroduce an outdated rule.
 
 **Let the case determine the scenario format.** Given/When/Then works for
 a single condition. A numbered walkthrough can be easier to follow across
@@ -197,7 +212,8 @@ links where they help.
 **Surface conflicts regardless of folder depth.** Displaying euros in the
 frontend and sending cents to an API are compatible. Requiring that same
 API request to use both euros and cents is a conflict worth surfacing.
-Picking a winner by folder depth could hide an error. Explicitly competing
+Picking a winner by folder depth could hide an error. Put exceptions in
+the shared rule so readers can see where it applies. Explicitly competing
 future proposals are allowed to disagree because they describe alternatives.
 
 ## How should references survive edits?
@@ -206,17 +222,17 @@ future proposals are allowed to disagree because they describe alternatives.
 codes like `K22` that meant little outside the original file. We put a
 human title first and a single searchable token such as `R-reminder-time`
 alongside it when useful. Existing project and issue IDs keep their form.
-The prefixes cover requirements (`R-`), scenarios (`S-`), decisions (`D-`),
-tasks (`T-`) and gates (`G-`). We dropped special IDs for screens and
-architecture principles. Numbers can convey order, but uniqueness comes
-from descriptive names.
+The prefixes cover requirements (`R-`), scenarios (`S-`) and decisions
+(`D-`). Numbers can convey order, but uniqueness comes from descriptive
+names.
 
-**Give each `specs/` directory its own ID namespace.** Per-file IDs
-become ambiguous as soon as a spec splits. Repository-wide numbering
-requires coordination across unrelated packages. One ID identifies the
-same item across `current/`, `future/` and `plans/`. Keep it through edits
-and moves. A separate path can identify the scope or version without
-embedding a location like `frontend` in the ID.
+**Keep IDs unique among specs that can apply together.** Per-file IDs
+become ambiguous as soon as a spec splits. A separate namespace for each
+`specs/` directory still lets a local rule collide with a shared one.
+Sibling scopes can each use `R-validation` independently because neither
+applies to the other. A shared rule above them needs a distinct ID.
+Keep an item's ID across current and future versions, edits and moves.
+A path can identify the scope without embedding it in the ID.
 
 **Link to files and cite the full ID.** Folio keeps `R-overdue-reminder`
 when the proposal adds day 14 to the schedule and changes the title.
@@ -258,8 +274,8 @@ skill description. Projects can adopt it without editing `AGENTS.md` or
 Agent judgement can miss things. We want experience on real projects before
 adding more rules or bundling examples with the skill.
 
-One risk surfaced in review when we allowed several proposals to amend the
-same rule. If one changes the send time and another restates the old time
-while adding a second email, implementing the latter could undo the first.
-Stable IDs make the overlap searchable. They give no guarantee that anyone
-will catch it.
+**Search where a local edit can have wider effects.** Check a new ID
+for collisions, look for a changed requirement by ID or wording, and
+search for old filenames when moving or removing specs. Include outstanding
+proposals and plans in the review. A proposal to extend retention from 30
+to 60 days would shorten it if another change had already raised it to 90.
