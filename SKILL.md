@@ -1,1 +1,0 @@
-skills/minispec/SKILL.md
